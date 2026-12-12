@@ -148,15 +148,15 @@ const renderDownloadPage = ({ state, token, remaining, contactUrl }) => {
 <link rel="icon" type="image/webp" href="/assets/logo/logo_koshirae_icon.webp">
 <title>${message.title} | コシラエ（KOSHIRAE）</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf9f7;color:#17151e;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;padding:24px;box-sizing:border-box}
-main{max-width:520px;width:100%;background:#fff;border:1px solid #e9e6e9;border-radius:18px;padding:36px 30px;text-align:center}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf9f7;color:#181b2c;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;padding:24px;box-sizing:border-box}
+main{max-width:520px;width:100%;background:#fff;border:1px solid #e5e8f0;border-radius:18px;padding:36px 30px;text-align:center}
 .logo{display:block;width:140px;height:auto;margin:0 auto 16px}
 h1{font-size:22px;line-height:1.5;margin:0 0 14px}
-p{font-size:14px;line-height:1.9;color:#5f5a63;margin:0 0 18px}
-button{border:0;border-radius:12px;background:#5a2aff;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:17px 34px;cursor:pointer}
-button:hover{background:#4617eb}
-.note{font-size:12px;color:#8f8995;margin:14px 0 0}
-.link{color:#5a2aff;font-weight:700}
+p{font-size:14px;line-height:1.9;color:#535b71;margin:0 0 18px}
+button{border:0;border-radius:12px;background:#4057c1;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:17px 34px;cursor:pointer}
+button:hover{background:#1f277b}
+.note{font-size:12px;color:#626b81;margin:14px 0 0}
+.link{color:#4057c1;font-weight:700}
 </style>
 </head>
 <body><main><img class="logo" src="/assets/logo/logo_koshirae_yoko.webp" width="993" height="345" alt="コシラエ（KOSHIRAE）"><h1>${message.title}</h1><p>${message.body}</p>${action}</main></body>
