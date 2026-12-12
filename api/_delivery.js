@@ -1,4 +1,4 @@
-// Core delivery logic for BANNER 70: fulfils paid Checkout Sessions by emailing a personal
+// Core delivery logic for KOSHIRAE: fulfils paid Checkout Sessions by emailing a personal
 // download link, revokes links on full refunds, and resolves download tokens to short-lived
 // signed Blob URLs. All external services are injected so the logic can be tested in isolation.
 import { randomBytes } from 'node:crypto';
@@ -126,7 +126,7 @@ export const handleWebhookRequest = async (request, { stripe, webhookSecret, ser
 };
 
 const PAGE_MESSAGES = {
-  ready: { title: 'ダウンロードの準備ができました', body: '下のボタンを押すと、BANNER 70 のFigmaデータ（.figファイル）のダウンロードが始まります。' },
+  ready: { title: 'ダウンロードの準備ができました', body: '下のボタンを押すと、コシラエのFigmaデータ（.figファイル）のダウンロードが始まります。' },
   invalid: { title: 'リンクが無効です', body: 'ダウンロードリンクが正しくありません。メールに記載されたリンクをもう一度お試しください。' },
   revoked: { title: 'このリンクは無効になっています', body: 'ご購入が返金済みのため、ダウンロードできません。' },
   expired: { title: 'ダウンロードの有効期限が切れています', body: '有効期限を過ぎたため、このリンクではダウンロードできません。再発行をご希望の場合はお問い合わせください。' },
@@ -145,11 +145,12 @@ const renderDownloadPage = ({ state, token, remaining, contactUrl }) => {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${message.title} | BANNER 70</title>
+<link rel="icon" type="image/webp" href="/assets/logo/logo_koshirae_icon.webp">
+<title>${message.title} | コシラエ（KOSHIRAE）</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#faf9f7;color:#17151e;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;padding:24px;box-sizing:border-box}
 main{max-width:520px;width:100%;background:#fff;border:1px solid #e9e6e9;border-radius:18px;padding:36px 30px;text-align:center}
-.label{font-size:11px;font-weight:800;letter-spacing:.16em;color:#5a2aff;margin:0 0 10px}
+.logo{display:block;width:140px;height:auto;margin:0 auto 16px}
 h1{font-size:22px;line-height:1.5;margin:0 0 14px}
 p{font-size:14px;line-height:1.9;color:#5f5a63;margin:0 0 18px}
 button{border:0;border-radius:12px;background:#5a2aff;color:#fff;font:inherit;font-weight:800;font-size:15px;padding:17px 34px;cursor:pointer}
@@ -158,7 +159,7 @@ button:hover{background:#4617eb}
 .link{color:#5a2aff;font-weight:700}
 </style>
 </head>
-<body><main><p class="label">BANNER 70</p><h1>${message.title}</h1><p>${message.body}</p>${action}</main></body>
+<body><main><img class="logo" src="/assets/logo/logo_koshirae_yoko.webp" width="993" height="345" alt="コシラエ（KOSHIRAE）"><h1>${message.title}</h1><p>${message.body}</p>${action}</main></body>
 </html>`;
 };
 

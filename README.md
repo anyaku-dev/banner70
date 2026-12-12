@@ -1,6 +1,6 @@
-# BANNER 70 — 販売サイト
+# コシラエ（KOSHIRAE）販売サイト
 
-株式会社ANYAKU「BANNER 70」の販売サイトです。GitHub の `main` への反映後、Vercel から `https://banner70.an-yaku.com/` で公開されます。
+株式会社ANYAKU「コシラエ（KOSHIRAE）」の販売サイトです。GitHub の `main` への反映後、Vercel から `https://banner70.an-yaku.com/` で公開されます。
 LP本体は HTML / CSS / JavaScript の静的サイトです。決済後のFigmaデータの自動送付には Vercel Functions（`api/`）を使用します（詳しくは「8. 決済後の自動納品」を参照してください）。
 
 ## 1. サイトを開く
@@ -33,11 +33,12 @@ window.BANNER70_CONFIG = {
 | `assets/banner-template/` | 透かし入り公開見本 `banner-template_sample_1.jpg` ～ `banner-template_sample_70.jpg`（70枚、各512×512px） |
 | `assets/image-pattern/` | `1A.jpg` / `1B.jpg` ～ `3A.jpg` / `3B.jpg`（比較用6枚、各512×512px） |
 | `assets/movie/` | `movie.mp4`（1920×1080、H.264 / AAC、**約42秒**） |
-| `assets/logo/` | `logo.png`（ユーザー提供のオリジナルロゴ） |
+| `assets/logo/logo_koshirae_yoko.webp` | ヘッダー・フッターなどに使用する横型ロゴ |
+| `assets/logo/logo_koshirae_icon.webp` | サイトアイコン |
+| `assets/logo/logo_koshirae_tate.webp` | 縦型のロゴを使用する箇所に指定する素材 |
 | `assets/Figma-logo.svg.webp` | Figma案内欄に表示するロゴ |
 | `assets/video-poster.jpg` | 動画から作成した表示前サムネイル |
-| `assets/banner70-image.jpg` | OGP・SNS共有用の画像（1024×1024px、ユーザー提供） |
-| `assets/favicon.svg` | ページアイコン |
+| `assets/ogp-koshirae.jpg` | OGP・SNS共有用の画像（1200×630px） |
 
 動画はご提供いただいた約42秒のファイルを、カットせず収録しています。
 
@@ -120,9 +121,9 @@ window.BANNER70_CONFIG = {
    ```sh
    BLOB_READ_WRITE_TOKEN=... npm run upload-figma -- './BANNER 70.fig'
    ```
-3. **Resend**：認証済みの `an-yaku.com` ドメインから `BANNER 70 <no-reply@an-yaku.com>` で送ります。API キーと `MAIL_FROM` を Vercel に設定します。
+3. **Resend**：認証済みの `an-yaku.com` を使い、Vercel の `MAIL_FROM` に `コシラエ <no-reply@an-yaku.com>` を設定します。Resend の API キーも Vercel に設定します。
 4. **Stripe**：
-   - 商品「BANNER 70」を作成します（¥49,900・一回払い・**税込（inclusive）**、デジタル商品の税コードを設定）。
+   - 商品名は「コシラエ（KOSHIRAE）」です。既存の商品名を変更する場合は決済リンクが参照している商品を編集します。新規作成時の発売記念価格は ¥49,900（一回払い・**税込（inclusive）**）で、デジタル商品の税コードを設定します。
    - 決済用リンクを作成し、「Managed Payments を有効にする」にチェックを入れます。決済リンクの「支払い後」→「確認ページ」で、自分のサイトへリダイレクトする設定を選び、移動先を `https://banner70.an-yaku.com/thanks.html` に設定します。`/thanks/` が既に設定されている場合も、同じページへ転送されます。
    - Webhook のエンドポイントは `https://banner70.an-yaku.com/api/stripe-webhook` です。受け取るイベントは `checkout.session.completed`、`checkout.session.async_payment_succeeded`、`charge.refunded` の3つです。
 5. **環境変数**：`.env.example` を参考に、Vercel の Environment Variables に `STRIPE_SECRET_KEY`、`STRIPE_WEBHOOK_SECRET`、`STRIPE_PRICE_ID`、`SITE_URL`、`RESEND_API_KEY`、`MAIL_FROM` などを設定し、再デプロイします。

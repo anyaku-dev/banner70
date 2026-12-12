@@ -130,7 +130,11 @@ test('download page does not consume a download; each POST does, up to the limit
   for (let i = 0; i < 3; i += 1) {
     const page = await app.openPage(token);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /残りダウンロード回数：5回/);
+    const html = await page.text();
+    assert.match(html, /残りダウンロード回数：5回/);
+    assert.match(html, /コシラエのFigmaデータ/);
+    assert.match(html, /logo_koshirae_yoko\.webp/);
+    assert.match(html, /logo_koshirae_icon\.webp/);
   }
 
   for (let i = 1; i <= 5; i += 1) {
@@ -194,7 +198,9 @@ test('email contains the link, expiry in JST and download limit, and escapes the
     maxDownloads: 5,
     contactUrl: CONTACT_URL
   });
-  assert.match(message.subject, /BANNER 70/);
+  assert.match(message.subject, /【コシラエ】/);
+  assert.match(message.text, /コシラエをご購入/);
+  assert.match(message.html, /コシラエをご購入/);
   assert.match(message.text, /https:\/\/banner70\.example\/api\/download\?token=abc/);
   assert.match(message.text, /2026年12月18日 12:00（日本時間）まで/);
   assert.match(message.text, /5回まで/);
