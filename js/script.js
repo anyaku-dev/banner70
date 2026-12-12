@@ -65,27 +65,6 @@
   }
 
   const brandLink = document.querySelector('.brand[href="#top"]');
-  const menuButton = document.getElementById('menuButton');
-  const mobileNav = document.getElementById('mobileNav');
-  if (menuButton && mobileNav) {
-    const closeMenu = () => {
-      mobileNav.hidden = true;
-      menuButton.setAttribute('aria-expanded', 'false');
-      menuButton.setAttribute('aria-label', 'メニューを開く');
-      document.body.classList.remove('menu-open');
-    };
-    menuButton.addEventListener('click', () => {
-      if (menuButton.getAttribute('aria-expanded') === 'true') return closeMenu();
-      mobileNav.hidden = false;
-      menuButton.setAttribute('aria-expanded', 'true');
-      menuButton.setAttribute('aria-label', 'メニューを閉じる');
-      document.body.classList.add('menu-open');
-    });
-    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-    brandLink?.addEventListener('click', closeMenu);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 800 && !mobileNav.hidden) closeMenu(); });
-  }
   brandLink?.addEventListener('click', e => {
     e.preventDefault();
     if (window.location.hash !== '#top') window.location.hash = 'top';
