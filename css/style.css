@@ -83,9 +83,6 @@ h1 { letter-spacing: -.055em; font-size: clamp(47px, 4.3vw, 72px); line-height: 
 .hero-highlight:after { content: ""; position: absolute; bottom: .08em; left: .03em; right: .02em; height: .15em; background: var(--yellow); z-index: -1; transform: rotate(-1.2deg); }
 .hero-subline { font-size: clamp(19px, 1.9vw, 27px); line-height: 1.66; margin-bottom: 18px; letter-spacing: -.025em; font-weight: 650; }
 .hero-subline strong { font-weight: 850; }
-.hero-description { font-size: 14px; line-height: 2.15; color: #535b71; margin-bottom: 27px; }
-.hero-description-desktop { white-space: nowrap; }
-.hero-description-compact { display: none; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; }
 .hero-proof { display: flex; gap: 23px; flex-wrap: wrap; margin-top: 26px; color: #545d75; font-size: 11px; font-weight: 750; }
 .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
@@ -363,7 +360,6 @@ h1 { letter-spacing: -.055em; font-size: clamp(47px, 4.3vw, 72px); line-height: 
 @media (max-width: 1150px) {
   .container { width: min(var(--content),calc(100% - 64px)); }
   .hero-inner { gap: 22px; min-height: 630px; }
-  .hero-description { font-size: 13px; }
   .hero-visual { height: 540px; }
   .hero-sticker { width: 138px; height: 138px; right: 1%; }
   .hero-sticker strong { font-size: 60px; }
@@ -382,8 +378,6 @@ h1 { letter-spacing: -.055em; font-size: clamp(47px, 4.3vw, 72px); line-height: 
   .header-cta { padding: 13px 15px; gap: 8px; }
   .brand img { width: 145px; }
   .hero-inner { grid-template-columns: 1fr .9fr; }
-  .hero-description-desktop { display: none; }
-  .hero-description-compact { display: inline; }
   h1 { font-size: clamp(43px,5vw,58px); }
   .hero-visual { height: 490px; }
   .hero-sticker { width: 116px; height: 116px; }
@@ -427,7 +421,6 @@ h1 { letter-spacing: -.055em; font-size: clamp(47px, 4.3vw, 72px); line-height: 
   .eyebrow-label { font-size: 11px; margin-bottom: 20px; }
   h1 { font-size: clamp(42px,9.5vw,67px); margin-bottom: 21px; }
   .hero-subline { font-size: clamp(18px,4.5vw,26px); }
-  .hero-description { font-size: 13px; }
   .hero-actions { gap: 15px; }
   .hero-visual { height: clamp(340px,84vw,570px); margin-top: 12px; width: 100%; }
   .hero-preview-grid { inset: 6% 4% 9% 4%; transform: rotate(-5deg) scale(.94); }
@@ -538,6 +531,9 @@ h1 { letter-spacing: -.055em; font-size: clamp(47px, 4.3vw, 72px); line-height: 
   .dialog-prev,.dialog-next { width: 34px; height: 34px; font-size: 27px; }
   .dialog-body>img { width: 100%; }
 }
+@media (max-width: 340px) {
+  .hero h1 { font-size: min(39px, 11.5vw); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
@@ -602,7 +598,6 @@ h1 { letter-spacing: -.055em; font-size: clamp(47px, 4.3vw, 72px); line-height: 
 .has-motion .hero-copy > :not(h1) { animation: b70-rise 1s var(--ease-out) backwards; }
 .has-motion .hero-copy > .eyebrow-label { animation-delay: .1s; }
 .has-motion .hero-copy > .hero-subline { animation-delay: .72s; }
-.has-motion .hero-copy > .hero-description { animation-delay: .84s; }
 .has-motion .hero-copy > .hero-actions { animation-delay: .96s; }
 .has-motion .hero-copy > .hero-proof { animation-delay: 1.08s; }
 .has-motion .hero h1:not(.is-split) { opacity: 0; }
